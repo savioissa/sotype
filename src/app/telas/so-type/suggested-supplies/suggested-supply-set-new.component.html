@@ -1,0 +1,117 @@
+<section class="insumo-layer">
+  <header class="flex align-items-center justify-content-between gap-3">
+    <h3 class="t-title-sm m-0">{{ 'iclass.generic.label.new-supply-set-title' | translate }}</h3>
+    <div class="flex gap-2">
+      <button pButton type="button" class="btn--md btn--secondary" [label]="'portal.generic.button.cancel' | translate" (click)="cancel.emit(hasData)"></button>
+      <button pButton type="button" class="btn--md btn--primary" [label]="'portal.generic.button.save' | translate" [disabled]="!valid()" (click)="submit()"></button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="col-6 flex flex-column gap-1">
+      <label class="t-label-field required" for="ss-set-code">{{ 'portal.generic.label.code' | translate }}</label>
+      <input
+        id="ss-set-code"
+        pInputText
+        class="filter-panel__input w-full"
+        autocomplete="off"
+        maxlength="60"
+        [ngModel]="code()"
+        (ngModelChange)="code.set($event)"
+      />
+    </div>
+
+    <div class="col-6 flex flex-column gap-1">
+      <label class="t-label-field required" for="ss-set-status">{{ 'portal.generic.label.status' | translate }}</label>
+      <p-dropdown
+        class="filter-panel__operator"
+        inputId="ss-set-status"
+        styleClass="w-full"
+        [options]="statusOptions"
+        optionValue="value"
+        [ngModel]="status()"
+        (ngModelChange)="status.set($event)"
+        appendTo="body"
+      >
+        <ng-template pTemplate="selectedItem" let-option>{{ option.label | translate }}</ng-template>
+        <ng-template pTemplate="item" let-option>{{ option.label | translate }}</ng-template>
+      </p-dropdown>
+    </div>
+
+    <div class="col-12 flex flex-column gap-1">
+      <div class="flex align-items-center justify-content-between gap-2">
+        <span class="t-label-field flex align-items-center gap-2">
+          <span class="required">{{ 'iclass.generic.label.suggested-supplies' | translate }}</span>
+          <span class="card-label">{{ 'iclass.generic.label.selected-count' | translate: { '0': selected().size } }}</span>
+        </span>
+        <div class="flex gap-2">
+          <span class="flex" [class.filter-toggle-active]="filtersOpen()">
+            <button
+              pButton
+              type="button"
+              icon="pi pi-filter"
+              class="btn--md btn--secondary header-btn"
+              [attr.aria-expanded]="filtersOpen()"
+              (click)="filtersOpen.set(!filtersOpen())"
+            ></button>
+          </span>
+          <button
+            pButton
+            type="button"
+            icon="pi pi-refresh"
+            class="btn--md btn--secondary header-btn"
+            [disabled]="loading()"
+            (click)="refresh()"
+          ></button>
+        </div>
+      </div>
+
+      @if (filtersOpen()) {
+        <app-suggested-supply-filter parte="painel" [filtro]="draftFilters()" (filtroChange)="draftFilters.set($event)" />
+      }
+      <app-suggested-supply-filter parte="chips" [filtro]="draftFilters()" (filtroChange)="draftFilters.set($event)" />
+
+      <div class="flex flex-column gap-2">
+        @if (loading()) {
+          @for (placeholder of [1, 2, 3]; track placeholder) {
+            <p-skeleton height="3.5rem" borderRadius="10px" />
+          }
+        } @else {
+        @for (item of pageItems(); track item.id) {
+          <app-suggested-supply-card
+            [suggestedSupply]="item"
+            [selectable]="true"
+            [selected]="selected().has(item.id)"
+            (selectedChange)="toggle(item.id, $event)"
+          />
+        } @empty {
+          @if (suggestedSupplies.length > 0) {
+            <div class="req-empty">
+              <i class="pi pi-search" aria-hidden="true"></i>
+              <span>{{ 'portal.generic.results-not-found' | translate }}</span>
+            </div>
+          } @else {
+            <div class="req-empty">
+              <i class="pi pi-folder-open" aria-hidden="true"></i>
+              <span>{{ 'iclass.generic.label.no-suggested-supplies' | translate }}</span>
+            </div>
+          }
+        }
+        }
+      </div>
+
+      @if (!loading() && filtered().length > rows) {
+        <div class="reduce-paginator-size">
+          <p-paginator
+            styleClass="bg-transparent"
+            [first]="first()"
+            [rows]="rows"
+            [totalRecords]="filtered().length"
+            [pageLinkSize]="5"
+            (onPageChange)="onPageChange($event)"
+          />
+        </div>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,63 @@
+@if (soType(); as current) {
+  <div class="flex flex-column gap-2 p-3 h-full">
+    <nav class="flex align-items-center gap-2 so-type-home__breadcrumb">
+      <a routerLink="/so-types">{{ 'iclass.generic.label.home-page' | translate }}</a>
+      <i class="pi pi-angle-right" aria-hidden="true"></i>
+      <span class="so-type-home__breadcrumb-current">{{ 'sotype' | translate }}: {{ currentId }}</span>
+    </nav>
+
+    <div class="flex align-items-stretch gap-3 flex-1">
+      <app-so-type-summary-card class="w-18rem flex-shrink-0" [soType]="current" />
+
+      <section class="flex-1 min-w-0">
+        <p-tabView styleClass="req-tabs" [activeIndex]="tabIndex()" (activeIndexChange)="selectTab($event)">
+          <p-tabPanel [header]="'portal.generic.label.register' | translate">
+            <div class="flex flex-column gap-3">
+              <div class="flex justify-content-end gap-2">
+                @if (editing()) {
+                  <button pButton type="button" class="btn--md btn--secondary" [label]="'portal.generic.button.cancel' | translate" (click)="cancel()"></button>
+                  <button pButton type="button" class="btn--md btn--primary" [label]="'portal.generic.button.save' | translate" [disabled]="!canSave()" (click)="save()"></button>
+                } @else {
+                  <button
+                    pButton
+                    type="button"
+                    icon="pi pi-pencil"
+                    class="btn--md btn--primary header-btn"
+                    [label]="'portal.generic.button.edit' | translate"
+                    (click)="edit()"
+                  ></button>
+                }
+              </div>
+
+              <app-so-type-form
+                [value]="editing() ? draft() : savedValue()"
+                [readonly]="!editing()"
+                [currentId]="currentId"
+                (valueChange)="draft.set($event)"
+              />
+            </div>
+          </p-tabPanel>
+
+          <p-tabPanel [header]="'iclass.generic.label.suggested-supplies' | translate">
+            <app-so-type-suggested-supplies [soTypeId]="current.id" />
+          </p-tabPanel>
+        </p-tabView>
+      </section>
+    </div>
+  </div>
+} @else {
+  <div class="req-empty h-full">
+    <i class="pi pi-search" aria-hidden="true"></i>
+    <span>{{ 'iclass.generic.label.so-type-not-found' | translate }}</span>
+    <button
+      pButton
+      type="button"
+      class="btn--md btn--secondary"
+      [label]="'iclass.generic.label.back-to-list' | translate"
+      routerLink="/so-types"
+    ></button>
+  </div>
+}
+
+<!-- Com título "Atenção": confirmação de descartar a edição -->
+<p-confirmDialog [style]="{ width: '420px' }" />

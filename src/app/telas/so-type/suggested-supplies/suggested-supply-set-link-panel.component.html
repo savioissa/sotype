@@ -1,0 +1,78 @@
+<section class="selection-panel">
+  <header class="flex align-items-center justify-content-between gap-3 mb-3">
+    <h3 class="t-title-sm m-0">{{ 'iclass.generic.label.select-supply-sets' | translate }}</h3>
+    <div class="flex gap-2">
+      <button pButton type="button" class="btn--md btn--secondary header-btn" [label]="'portal.generic.button.cancel' | translate" (click)="cancel.emit()"></button>
+      <button
+        pButton
+        type="button"
+        class="btn--md btn--primary"
+        [label]="'iclass.generic.label.link-count' | translate: { '0': selected().size }"
+        [disabled]="selected().size === 0"
+        (click)="confirm()"
+      ></button>
+    </div>
+  </header>
+
+  <!-- Filtros e Atualizar numa linha própria, abaixo de Cancelar e Vincular -->
+  <div class="flex justify-content-end gap-2 mb-2">
+    <span class="flex" [class.filter-toggle-active]="filtersOpen()">
+      <button
+        pButton
+        type="button"
+        icon="pi pi-filter"
+        class="btn--md btn--secondary header-btn"
+        [attr.aria-expanded]="filtersOpen()"
+        (click)="filtersOpen.set(!filtersOpen())"
+      ></button>
+    </span>
+    <button pButton type="button" icon="pi pi-refresh" class="btn--md btn--secondary header-btn" (click)="refresh()"></button>
+  </div>
+
+  <div class="flex flex-column gap-2 mb-2">
+    @if (filtersOpen()) {
+    <app-supply-set-filter parte="painel" [filtro]="draftFilters()" (filtroChange)="draftFilters.set($event)" />
+  }
+  <app-supply-set-filter parte="chips" [filtro]="draftFilters()" (filtroChange)="draftFilters.set($event)" />
+  </div>
+
+  <div class="flex flex-column gap-2">
+    @if (loading()) {
+      @for (placeholder of [1, 2, 3]; track placeholder) {
+        <p-skeleton height="3.25rem" borderRadius="10px" />
+      }
+    } @else {
+      @for (item of pageItems(); track item.id) {
+        <app-suggested-supply-set-card
+          [supplySet]="item"
+          [selectable]="true"
+          [selected]="selected().has(item.id)"
+          (selectedChange)="toggle(item.id, $event)"
+        />
+      } @empty {
+        @if (candidates.length > 0) {
+        <div class="req-empty">
+        <i class="pi pi-search" aria-hidden="true"></i>
+        <span>{{ 'portal.generic.results-not-found' | translate }}</span>
+      </div>
+        } @else {
+          <div class="req-empty">
+            <span>{{ 'iclass.generic.label.no-supply-sets-to-link' | translate }}</span>
+          </div>
+        }
+      }
+    }
+  </div>
+
+  @if (!loading() && filtered().length > rows) {
+    <div class="reduce-paginator-size mt-2">
+      <p-paginator
+        styleClass="bg-transparent"
+        [first]="first()"
+        [rows]="rows"
+        [totalRecords]="filtered().length"
+        (onPageChange)="onPageChange($event)"
+      />
+    </div>
+  }
+</section>

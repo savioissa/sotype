@@ -1,0 +1,35 @@
+<aside
+  class="card-container-default-basic-layout h-full flex flex-column gap-3 p-3"
+>
+  <div class="flex flex-column gap-1">
+    <span class="link-xs-strong">{{ 'iclass.generic.label.so-type' | translate }}</span>
+    <h2 class="t-title-sm m-0 so-type-summary__title">{{ soType.code || '--' }}</h2>
+  </div>
+
+  <dl class="flex flex-column gap-2 m-0">
+    <div class="kv">
+      <dt class="kv-k">{{ 'portal.generic.label.summary' | translate }}</dt>
+      <dd class="kv-v m-0">{{ soType.summary || '--' }}</dd>
+    </div>
+    <div class="kv">
+      <dt class="kv-k">{{ 'portal.generic.label.type' | translate }}</dt>
+      <dd class="kv-v m-0">{{ soType.typeName || '--' }}</dd>
+    </div>
+    <div class="kv">
+      <dt class="kv-k">{{ 'iclass.generic.label.description' | translate }}</dt>
+      <dd class="kv-v m-0">{{ soType.descriptionName || '--' }}</dd>
+    </div>
+    <div class="kv">
+      <dt class="kv-k">{{ 'iclass.generic.label.so-type-technology-short' | translate }}</dt>
+      <dd class="kv-v m-0">{{ soType.technologyName || '--' }}</dd>
+    </div>
+    <div class="kv">
+      <dt class="kv-k">{{ 'iclass.generic.label.so-type-detail-short' | translate }}</dt>
+      <dd class="kv-v m-0">{{ soType.detailName || '--' }}</dd>
+    </div>
+    <div class="kv">
+      <dt class="kv-k">{{ 'portal.generic.label.service-class' | translate }}</dt>
+      <dd class="kv-v m-0">{{ soType.className || '--' }}</dd>
+    </div>
+  </dl>
+</aside>

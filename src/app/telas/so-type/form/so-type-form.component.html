@@ -1,0 +1,97 @@
+<div class="grid">
+  <div class="col-6 flex flex-column gap-2">
+    <label class="t-label-field required" for="so-type-code">{{ 'portal.generic.label.code' | translate }}</label>
+    <input id="so-type-code" pInputText class="ui-input w-full" autocomplete="off" maxlength="60" [disabled]="readonly" [ngModel]="model.code" (ngModelChange)="set('code', $event)" />
+  </div>
+  <div class="col-6 flex flex-column gap-2">
+    <label class="t-label-field required" for="so-type-summary">{{ 'portal.generic.label.summary' | translate }}</label>
+    <input id="so-type-summary" pInputText class="ui-input w-full" autocomplete="off" maxlength="100" [disabled]="readonly" [ngModel]="model.summary" (ngModelChange)="set('summary', $event)" />
+  </div>
+
+  @if (!readonly) {
+    <div class="col-12">
+      <app-so-type-uniqueness-notice [state]="uniqueness" />
+    </div>
+  }
+
+  <div class="col-6 flex flex-column gap-2">
+    <label class="t-label-field required" for="so-type-type">{{ 'iclass.generic.label.so-type-type' | translate }}</label>
+    <p-dropdown
+      styleClass="w-full"
+      inputId="so-type-type"
+      [options]="typeOptions"
+      optionLabel="name"
+      optionValue="id"
+      [filter]="true"
+      filterBy="name"
+      [disabled]="readonly"
+      [placeholder]="'portal.generic.placeholder.select' | translate"
+      [ngModel]="model.typeId"
+      (ngModelChange)="set('typeId', $event)"
+    />
+  </div>
+  <div class="col-6 flex flex-column gap-2">
+    <label class="t-label-field required" for="so-type-description">{{ 'iclass.generic.label.so-type-description' | translate }}</label>
+    <p-dropdown
+      styleClass="w-full"
+      inputId="so-type-description"
+      [options]="descriptionOptions"
+      optionLabel="name"
+      optionValue="id"
+      [filter]="true"
+      filterBy="name"
+      [disabled]="readonly"
+      [placeholder]="'portal.generic.placeholder.select' | translate"
+      [ngModel]="model.descriptionId"
+      (ngModelChange)="set('descriptionId', $event)"
+    />
+  </div>
+  <div class="col-6 flex flex-column gap-2">
+    <label class="t-label-field required" for="so-type-technology">{{ 'iclass.generic.label.so-type-technology' | translate }}</label>
+    <p-dropdown
+      styleClass="w-full"
+      inputId="so-type-technology"
+      [options]="technologyOptions"
+      optionLabel="name"
+      optionValue="id"
+      [filter]="true"
+      filterBy="name"
+      [disabled]="readonly"
+      [placeholder]="'portal.generic.placeholder.select' | translate"
+      [ngModel]="model.technologyId"
+      (ngModelChange)="set('technologyId', $event)"
+    />
+  </div>
+  <div class="col-6 flex flex-column gap-2">
+    <label class="t-label-field required" for="so-type-detail">{{ 'iclass.generic.label.so-type-detail' | translate }}</label>
+    <p-dropdown
+      styleClass="w-full"
+      inputId="so-type-detail"
+      [options]="detailOptions"
+      optionLabel="name"
+      optionValue="id"
+      [filter]="true"
+      filterBy="name"
+      [disabled]="readonly"
+      [placeholder]="'portal.generic.placeholder.select' | translate"
+      [ngModel]="model.detailId"
+      (ngModelChange)="set('detailId', $event)"
+    />
+  </div>
+  <div class="col-6 flex flex-column gap-2">
+    <label class="t-label-field required" for="so-type-class">{{ 'portal.generic.label.service-class' | translate }}</label>
+    <p-dropdown
+      styleClass="w-full"
+      inputId="so-type-class"
+      [options]="classOptions"
+      optionLabel="name"
+      optionValue="id"
+      [filter]="true"
+      filterBy="name"
+      [disabled]="readonly"
+      [placeholder]="'portal.generic.placeholder.select' | translate"
+      [ngModel]="model.classId"
+      (ngModelChange)="set('classId', $event)"
+    />
+  </div>
+</div>

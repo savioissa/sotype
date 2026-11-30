@@ -1,0 +1,14 @@
+<header class="page-header">
+  <h1 class="page-header__title">{{ 'iclass.generic.label.new-so-type' | translate }}</h1>
+
+  <div class="page-header__actions">
+    <button pButton type="button" class="btn--md btn--secondary" [label]="'portal.generic.button.cancel' | translate" (click)="cancel()"></button>
+    <button pButton type="button" class="btn--md btn--primary" [label]="'portal.generic.button.save' | translate" [disabled]="!canSave()" (click)="save()"></button>
+  </div>
+</header>
+
+<main class="page-content">
+  <app-so-type-form [value]="value()" (valueChange)="value.set($event)" />
+</main>
+
+<p-confirmDialog [style]="{ width: '420px' }" />

@@ -1,0 +1,146 @@
+<section class="selection-panel">
+  <header class="flex align-items-center justify-content-between gap-3 mb-3">
+    <h3 class="t-title-sm m-0">{{ 'iclass.generic.label.select-so-types-to-copy' | translate }}</h3>
+    <div class="flex gap-2">
+      <span class="flex" [class.filter-toggle-active]="filtersOpen()">
+        <button
+          pButton
+          type="button"
+          icon="pi pi-filter"
+          class="btn--md btn--secondary header-btn"
+          [attr.aria-expanded]="filtersOpen()"
+          (click)="filtersOpen.set(!filtersOpen())"
+        ></button>
+      </span>
+      <button pButton type="button" icon="pi pi-refresh" class="btn--md btn--secondary header-btn" (click)="refresh()"></button>
+      <button pButton type="button" class="btn--md btn--secondary header-btn" [label]="'portal.generic.button.cancel' | translate" (click)="cancel.emit()"></button>
+      <button
+        pButton
+        type="button"
+        class="btn--md btn--primary"
+        [label]="'iclass.generic.label.copy-count' | translate: { '0': selectedSets().size }"
+        [disabled]="selectedSets().size === 0"
+        (click)="confirm()"
+      ></button>
+    </div>
+  </header>
+
+  <div class="flex flex-column gap-2 mb-2">
+    @if (filtersOpen()) {
+      <app-so-type-source-filter parte="painel" [filtro]="draftFilters()" (filtroChange)="draftFilters.set($event)" />
+    }
+    <app-so-type-source-filter parte="chips" [filtro]="draftFilters()" (filtroChange)="draftFilters.set($event)" />
+  </div>
+
+  <div class="flex flex-column gap-2">
+    @if (loading()) {
+      @for (placeholder of [1, 2, 3]; track placeholder) {
+        <p-skeleton height="3.5rem" borderRadius="10px" />
+      }
+    } @else {
+      @for (source of pageItems(); track source.id) {
+        <article class="reg-card px-3 py-2">
+          <div class="flex align-items-center gap-3">
+            <p-checkbox
+              [binary]="true"
+              [ngModel]="selectedSources().has(source.id)"
+              (ngModelChange)="toggleSource(source, $event)"
+            />
+            <dl class="copy-source__fields">
+              <div>
+                <dt class="card-label">{{ 'portal.generic.label.code' | translate }}</dt>
+                <dd class="card-input m-0 mt-1 white-space-nowrap overflow-hidden text-overflow-ellipsis">{{ source.code }}</dd>
+              </div>
+              <div>
+                <dt class="card-label">{{ 'portal.generic.label.summary' | translate }}</dt>
+                <dd class="card-input m-0 mt-1 white-space-nowrap overflow-hidden text-overflow-ellipsis">{{ source.summary || '--' }}</dd>
+              </div>
+            </dl>
+            @if (selectedSources().has(source.id) && source.supplySets.length > 0) {
+              <span class="card-input flex-shrink-0 font-semibold">
+                {{ 'iclass.generic.label.selected-of-total' | translate: { '0': selectedCount(source), '1': available(source).length } }}
+              </span>
+            }
+          </div>
+
+          @if (selectedSources().has(source.id)) {
+            @if (source.supplySets.length > 0) {
+              <table class="copy-table">
+                <thead>
+                  <tr>
+                    <th class="copy-table__check">
+                      <p-checkbox
+                        [binary]="true"
+                        [disabled]="available(source).length === 0"
+                        [ngModel]="allSelected(source)"
+                        (ngModelChange)="toggleAll(source, $event)"
+                      />
+                    </th>
+                    <th>{{ 'iclass.generic.label.supply-set' | translate }}</th>
+                    <th>{{ 'portal.generic.label.status' | translate }}</th>
+                    <th>{{ 'iclass.generic.label.suggested-supplies' | translate }}</th>
+                    <th class="text-right">{{ 'iclass.generic.label.supplies-quantity' | translate }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (set of tablePage(source); track set.id) {
+                    <tr [class.copy-table__row--linked]="isLinked(set.id)">
+                      <td class="copy-table__check">
+                        <p-checkbox
+                          [binary]="true"
+                          [disabled]="isLinked(set.id)"
+                          [ngModel]="!isLinked(set.id) && selectedSets().has(set.id)"
+                          (ngModelChange)="toggleSet(set.id, $event)"
+                        />
+                      </td>
+                      <td>
+                        {{ set.code }} <i class="pi pi-window-maximize copy-table__icon" aria-hidden="true"></i>
+                        @if (isLinked(set.id)) {
+                          <p-tag severity="info" [value]="'iclass.generic.label.already-linked' | translate" />
+                        }
+                      </td>
+                      <td>{{ statusLabels[set.status] | translate }}</td>
+                      <td>{{ supplyCodes(set) }}</td>
+                      <td class="text-right"><strong>{{ set.suggestedSupplies.length }}</strong></td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+              @if (source.supplySets.length > tableRows) {
+                <div class="reduce-paginator-size mt-1">
+                  <p-paginator
+                    styleClass="bg-transparent"
+                    [first]="tableFirstOf(source.id)"
+                    [rows]="tableRows"
+                    [totalRecords]="source.supplySets.length"
+                    [pageLinkSize]="5"
+                    (onPageChange)="onTablePageChange(source.id, $event)"
+                  />
+                </div>
+              }
+            } @else {
+              <p class="card-label mt-2 mb-1 ml-5">{{ 'iclass.generic.label.so-type-without-supply-sets' | translate }}</p>
+            }
+          }
+        </article>
+      } @empty {
+        <div class="req-empty">
+          <i class="pi pi-search" aria-hidden="true"></i>
+          <span>{{ 'portal.generic.results-not-found' | translate }}</span>
+        </div>
+      }
+    }
+  </div>
+
+  @if (!loading() && filtered().length > rows) {
+    <div class="reduce-paginator-size mt-2">
+      <p-paginator
+        styleClass="bg-transparent"
+        [first]="first()"
+        [rows]="rows"
+        [totalRecords]="filtered().length"
+        (onPageChange)="onPageChange($event)"
+      />
+    </div>
+  }
+</section>

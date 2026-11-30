@@ -1,0 +1,42 @@
+:host {
+  display: block;
+}
+
+.ss-new__divider {
+  color: #9CA3AF;
+}
+
+.ss-new__link {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: #3B82F6;
+  cursor: pointer;
+}
+
+/* Campos compactos, no tamanho dos campos de filtro do produto (filter-panel__input) e dos botões btn--md */
+:host ::ng-deep .ss-new__input.p-inputtext {
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid #D9DCE1;
+  border-radius: 4px;
+  font-family: 'Geist', sans-serif;
+  font-size: 13px;
+  color: #1F2937;
+}
+
+:host ::ng-deep .ss-new__input.p-inputtext:enabled:hover,
+:host ::ng-deep .ss-new__input.p-inputtext:enabled:focus {
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px #EFF6FF;
+}
+
+:host ::ng-deep p-inputnumber.ng-invalid.ng-dirty .ss-new__input.p-inputtext {
+  border-color: #DC2626;
+}
+
+.p-error {
+  font-family: 'Geist', sans-serif;
+  font-size: 12px;
+}

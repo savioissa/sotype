@@ -1,0 +1,8 @@
+:host {
+  display: block;
+}
+
+/* Sem chips (o host fica só com os comentários do @if): sai do layout para não somar o gap */
+:host:empty {
+  display: none;
+}

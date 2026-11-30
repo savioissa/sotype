@@ -1,0 +1,62 @@
+<div class="reg-card flex align-items-center px-3 py-2">
+  <div class="flex-1 min-w-0 flex flex-column gap-2">
+    <div class="grid grid-nogutter">
+      <div class="col flex flex-column gap-1 min-w-0 pr-3">
+        <span class="card-label">{{ 'portal.generic.label.code' | translate }}</span>
+        <span class="card-input white-space-nowrap overflow-hidden text-overflow-ellipsis">{{ soType.code || '--' }}</span>
+      </div>
+      <div class="col flex flex-column gap-1 min-w-0 pr-3">
+        <span class="card-label">{{ 'portal.generic.label.summary' | translate }}</span>
+        <span class="card-input white-space-nowrap overflow-hidden text-overflow-ellipsis">{{ soType.summary || '--' }}</span>
+      </div>
+      <div class="col flex flex-column gap-1 min-w-0 pr-3">
+        <span class="card-label">{{ 'iclass.generic.label.so-type-type' | translate }}</span>
+        <span class="card-input white-space-nowrap overflow-hidden text-overflow-ellipsis">{{ soType.typeName || '--' }}</span>
+      </div>
+      <div class="col flex flex-column gap-1 min-w-0 pr-3">
+        <span class="card-label">{{ 'iclass.generic.label.so-type-description' | translate }}</span>
+        <span class="card-input white-space-nowrap overflow-hidden text-overflow-ellipsis">{{ soType.descriptionName || '--' }}</span>
+      </div>
+      <div class="col flex flex-column gap-1 min-w-0 pr-3">
+        <span class="card-label">{{ 'iclass.generic.label.so-type-technology' | translate }}</span>
+        <span class="card-input white-space-nowrap overflow-hidden text-overflow-ellipsis">{{ soType.technologyName || '--' }}</span>
+      </div>
+    </div>
+
+    <div class="grid grid-nogutter">
+      <div class="col flex flex-column gap-1 min-w-0 pr-3">
+        <span class="card-label">{{ 'iclass.generic.label.so-type-detail' | translate }}</span>
+        <span class="card-input white-space-nowrap overflow-hidden text-overflow-ellipsis">{{ soType.detailName || '--' }}</span>
+      </div>
+      <div class="col flex flex-column gap-1 min-w-0 pr-3">
+        <span class="card-label">{{ 'portal.generic.label.service-class' | translate }}</span>
+        <span class="card-input white-space-nowrap overflow-hidden text-overflow-ellipsis">{{ soType.className || '--' }}</span>
+      </div>
+      <div class="col flex flex-column gap-1 min-w-0 pr-3">
+        <span class="card-label">{{ 'iclass.generic.label.so-class-type' | translate }}</span>
+        <span class="card-input white-space-nowrap overflow-hidden text-overflow-ellipsis">
+          @if (soType.classType) {
+            {{ classTypeLabels[soType.classType] | translate }}
+          } @else {
+            --
+          }
+        </span>
+      </div>
+      <div class="col flex flex-column gap-1 min-w-0 pr-3">
+        <span class="card-label">{{ 'iclass.generic.label.so-type-requires' | translate }}</span>
+        <span class="card-input white-space-nowrap overflow-hidden text-overflow-ellipsis">
+          @if (soType.requires) {
+            {{ requirementLabels[soType.requires] | translate }}
+          } @else {
+            --
+          }
+        </span>
+      </div>
+      <div class="col pr-3"></div>
+    </div>
+  </div>
+
+  <div class="flex-shrink-0 flex justify-content-end">
+    <app-icl-generic-navigation-handler [rota]="['/so-types', soType.id]" [nomeRegistro]="soType.code" />
+  </div>
+</div>

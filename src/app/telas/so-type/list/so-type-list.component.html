@@ -1,0 +1,113 @@
+<header class="page-header">
+  <h1 class="page-header__title">{{ 'iclass.generic.label.so-types' | translate }}</h1>
+
+  <div class="page-header__actions">
+    <button
+      pButton
+      type="button"
+      icon="pi pi-plus"
+      class="btn--md btn--secondary header-btn"
+      [label]="'portal.generic.label.new' | translate"
+      (click)="create()"
+    ></button>
+
+    <!-- filter-toggle-active estiliza o .p-button de dentro: fica no elemento que envolve o botão, com o painel aberto -->
+    <span class="flex" [class.filter-toggle-active]="filtersOpen()">
+      <button
+        pButton
+        type="button"
+        icon="pi pi-filter"
+        class="btn--md btn--secondary header-btn"
+        [attr.aria-expanded]="filtersOpen()"
+        (click)="filtersOpen.set(!filtersOpen())"
+      ></button>
+    </span>
+
+    <span class="flex" [class.filter-toggle-active]="sortOpen()">
+      <button
+        pButton
+        type="button"
+        icon="pi pi-sort-amount-down"
+        class="btn--md btn--secondary header-btn"
+        [attr.aria-expanded]="sortOpen()"
+        (click)="sortOpen.set(!sortOpen())"
+      ></button>
+    </span>
+
+    <button
+      pButton
+      type="button"
+      icon="pi pi-refresh"
+      class="btn--md btn--primary header-btn"
+      [label]="'portal.generic.button.refresh' | translate"
+      [disabled]="loading()"
+      (click)="refresh()"
+    ></button>
+  </div>
+</header>
+
+<main class="page-content">
+  <!-- Ordem fixa: painel de filtro, painel de ordenação, filtros selecionados, ordenadores aplicados -->
+  @if (filtersOpen()) {
+    <app-so-type-filter parte="painel" [filtro]="draftFilters()" (filtroChange)="draftFilters.set($event)" />
+  }
+  @if (sortOpen()) {
+    <app-icl-generic-ordering
+      parte="painel"
+      [campos]="sortFields"
+      tagEntidade="iclass.generic.label.so-type"
+      [ordenacao]="draftSort()"
+      (ordenacaoChange)="draftSort.set($event)"
+    />
+  }
+  <app-so-type-filter parte="chips" [filtro]="draftFilters()" (filtroChange)="draftFilters.set($event)" />
+  <app-icl-generic-ordering
+    parte="chips"
+    [campos]="sortFields"
+    tagEntidade="iclass.generic.label.so-type"
+    [ordenacao]="draftSort()"
+    (ordenacaoChange)="draftSort.set($event)"
+  />
+
+  @if (loading()) {
+    <div class="list-stack" aria-busy="true">
+      @for (i of skeletons; track i) {
+        <!-- O skeleton ocupa o card inteiro (mesma altura do card) -->
+        <p-skeleton height="4.75rem" borderRadius="10px" />
+      }
+    </div>
+    <div class="flex justify-content-end" aria-hidden="true">
+      <p-skeleton width="18rem" height="2rem" />
+    </div>
+  } @else if (result().length) {
+    <div class="list-stack">
+      @for (item of page(); track item.id) {
+        <app-so-type-card [soType]="item" />
+      }
+    </div>
+
+    @if (result().length > rows) {
+      <div class="reduce-paginator-size">
+        <p-paginator
+          [first]="first()"
+          [rows]="rows"
+          [totalRecords]="result().length"
+          [pageLinkSize]="5"
+          styleClass="bg-transparent"
+          [showFirstLastIcon]="true"
+          (onPageChange)="onPageChange($event)"
+        />
+      </div>
+    }
+  } @else if (hasData()) {
+    <div class="req-empty">
+      <i class="pi pi-search" aria-hidden="true"></i>
+      <span>{{ 'portal.generic.results-not-found' | translate }}</span>
+    </div>
+  } @else {
+    <div class="req-empty">
+      <i class="pi pi-folder-open" aria-hidden="true"></i>
+      <span>{{ 'iclass.generic.label.no-so-types-registered' | translate }}</span>
+    </div>
+  }
+</main>

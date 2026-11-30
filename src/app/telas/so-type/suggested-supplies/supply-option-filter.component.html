@@ -1,0 +1,56 @@
+@if (parte === 'painel') {
+  <div class="div-filter">
+    <div class="grid">
+      @for (item of fields; track item.field) {
+        <div class="flex flex-column gap-1" [class]="columnClass">
+          <label class="filter-panel__label" [for]="uid + '-' + item.field">{{ item.label | translate }}</label>
+          <div class="flex gap-1">
+            <p-dropdown
+              class="filter-panel__operator w-8rem flex-shrink-0"
+              [options]="operadores"
+              optionValue="valor"
+              [ngModel]="value(item.field).operador"
+              (ngModelChange)="change(item.field, { operador: $event })"
+              appendTo="body"
+              panelStyleClass="filter-panel__operator-panel"
+            >
+              <ng-template pTemplate="selectedItem" let-opcao>{{ opcao.tag | translate }}</ng-template>
+              <ng-template pTemplate="item" let-opcao>{{ opcao.tag | translate }}</ng-template>
+            </p-dropdown>
+            <input
+              pInputText
+              type="text"
+              class="filter-panel__input flex-1 min-w-0"
+              [id]="uid + '-' + item.field"
+              [ngModel]="value(item.field).valor"
+              (ngModelChange)="change(item.field, { valor: $event })"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+} @else if (filled.length) {
+  <div class="flex align-items-center justify-content-between gap-3">
+    <div class="flex align-items-center flex-wrap gap-2 min-w-0">
+      <span class="filter-label">{{ 'portal.generic.label.selected-filters' | translate }}</span>
+      @for (item of filled; track item.field) {
+        <p-chip
+          class="chips-container"
+          [label]="(item.label | translate) + ' ' + (operador(item.field).simbolo ?? (operador(item.field).tag | translate)) + ' ' + value(item.field).valor.trim()"
+          [removable]="true"
+          removeIcon="pi pi-times-circle"
+          (onRemove)="remove(item.field)"
+        />
+      }
+    </div>
+    <button
+      pButton
+      type="button"
+      class="customer-portal-button-negative flex-shrink-0"
+      [label]="'portal.generic.label.clean-filters' | translate"
+      (click)="clear()"
+    ></button>
+  </div>
+}

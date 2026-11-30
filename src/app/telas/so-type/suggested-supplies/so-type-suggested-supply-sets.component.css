@@ -1,0 +1,32 @@
+:host {
+  display: block;
+}
+
+:host ::ng-deep .supply-sets-menu .p-overlaypanel-content {
+  padding: 0.25rem 0;
+}
+
+.supply-sets-menu__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.supply-sets-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.5rem 1rem;
+  border: none;
+  background: none;
+  font-family: 'Geist', sans-serif;
+  font-size: 13px;
+  color: #1F2937;
+  text-align: left;
+  cursor: pointer;
+}
+
+.supply-sets-menu__item:hover {
+  background: #F1F2F4;
+}

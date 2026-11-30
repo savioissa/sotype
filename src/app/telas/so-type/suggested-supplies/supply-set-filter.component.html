@@ -1,0 +1,117 @@
+@if (parte === 'painel') {
+  <div class="div-filter">
+    <div class="grid">
+      <!-- Ordem dos campos: Código, Status, Código do insumo -->
+      <div class="col-4 flex flex-column gap-1">
+        <label class="filter-panel__label" [for]="uid + '-code'">{{ 'portal.generic.label.code' | translate }}</label>
+        <div class="flex gap-1">
+          <p-dropdown
+            class="filter-panel__operator w-8rem flex-shrink-0"
+            [options]="operadores"
+            optionValue="valor"
+            [ngModel]="filtro.code.operador"
+            (ngModelChange)="changeText('code', { operador: $event })"
+            appendTo="body"
+            panelStyleClass="filter-panel__operator-panel"
+          >
+            <ng-template pTemplate="selectedItem" let-opcao>{{ opcao.tag | translate }}</ng-template>
+            <ng-template pTemplate="item" let-opcao>{{ opcao.tag | translate }}</ng-template>
+          </p-dropdown>
+          <input
+            pInputText
+            type="text"
+            class="filter-panel__input flex-1 min-w-0"
+            [id]="uid + '-code'"
+            [ngModel]="filtro.code.valor"
+            (ngModelChange)="changeText('code', { valor: $event })"
+            autocomplete="off"
+          />
+        </div>
+      </div>
+
+      <div class="col-4 flex flex-column gap-1">
+        <label class="filter-panel__label" [for]="uid + '-status'">{{ 'portal.generic.label.status' | translate }}</label>
+        <p-multiSelect
+          class="filter-panel__operator"
+          styleClass="w-full"
+          [inputId]="uid + '-status'"
+          [options]="statusOptions"
+          optionValue="value"
+          [showHeader]="false"
+          [ngModel]="filtro.statuses"
+          (ngModelChange)="changeStatuses($event)"
+          appendTo="body"
+          panelStyleClass="filter-panel__operator-panel"
+        >
+          <ng-template pTemplate="item" let-option>{{ option.label | translate }}</ng-template>
+          <ng-template pTemplate="selectedItems">
+            @for (status of filtro.statuses; track status; let last = $last) {
+              {{ statusLabels[status] | translate }}{{ last ? '' : ', ' }}
+            } @empty {
+              &nbsp;
+            }
+          </ng-template>
+        </p-multiSelect>
+      </div>
+
+      <div class="col-4 flex flex-column gap-1">
+        <label class="filter-panel__label" [for]="uid + '-supplyCode'">{{ 'iclass.generic.label.supply-code' | translate }}</label>
+        <div class="flex gap-1">
+          <p-dropdown
+            class="filter-panel__operator w-8rem flex-shrink-0"
+            [options]="operadores"
+            optionValue="valor"
+            [ngModel]="filtro.supplyCode.operador"
+            (ngModelChange)="changeText('supplyCode', { operador: $event })"
+            appendTo="body"
+            panelStyleClass="filter-panel__operator-panel"
+          >
+            <ng-template pTemplate="selectedItem" let-opcao>{{ opcao.tag | translate }}</ng-template>
+            <ng-template pTemplate="item" let-opcao>{{ opcao.tag | translate }}</ng-template>
+          </p-dropdown>
+          <input
+            pInputText
+            type="text"
+            class="filter-panel__input flex-1 min-w-0"
+            [id]="uid + '-supplyCode'"
+            [ngModel]="filtro.supplyCode.valor"
+            (ngModelChange)="changeText('supplyCode', { valor: $event })"
+            autocomplete="off"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+} @else if (hasChips) {
+  <div class="flex align-items-center justify-content-between gap-3">
+    <div class="flex align-items-center flex-wrap gap-2 min-w-0">
+      <span class="filter-label">{{ 'portal.generic.label.selected-filters' | translate }}</span>
+      @for (text of filledText; track text.field) {
+        <p-chip
+          class="chips-container"
+          [label]="(text.label | translate) + ' ' + (operador(text.field).simbolo ?? (operador(text.field).tag | translate)) + ' ' + filtro[text.field].valor.trim()"
+          [removable]="true"
+          removeIcon="pi pi-times-circle"
+          (onRemove)="removeText(text.field)"
+        />
+      }
+      @if (filtro.statuses.length) {
+        <p-chip class="chips-container" [removable]="true" removeIcon="pi pi-times-circle" (onRemove)="changeStatuses([])">
+          <span class="p-chip-text">
+            {{ 'portal.generic.label.status' | translate }}:
+            @for (status of filtro.statuses; track status; let last = $last) {
+              {{ statusLabels[status] | translate }}{{ last ? '' : ', ' }}
+            }
+          </span>
+        </p-chip>
+      }
+    </div>
+    <button
+      pButton
+      type="button"
+      class="customer-portal-button-negative flex-shrink-0"
+      [label]="'portal.generic.label.clean-filters' | translate"
+      (click)="clear()"
+    ></button>
+  </div>
+}

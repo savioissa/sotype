@@ -1,0 +1,83 @@
+<section class="insumo-layer">
+  <header class="flex align-items-center justify-content-between gap-3">
+    <h3 class="t-title-sm m-0">{{ 'iclass.generic.label.new-suggested-supply-title' | translate }}</h3>
+    <div class="flex gap-2">
+      <button pButton type="button" class="btn--md btn--secondary" [label]="'portal.generic.button.cancel' | translate" (click)="cancel.emit(hasData)"></button>
+      <button pButton type="button" class="btn--md btn--primary" [label]="'portal.generic.button.save' | translate" [disabled]="!valid" (click)="submit()"></button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="col-6 flex flex-column gap-1">
+      <label class="t-label-field required" for="ss-code">{{ 'portal.generic.label.code' | translate }}</label>
+      <input id="ss-code" pInputText class="ss-new__input w-full" autocomplete="off" maxlength="60" [ngModel]="model.code" (ngModelChange)="set('code', $event)" />
+    </div>
+    <div class="col-6 flex flex-column gap-1">
+      <label class="t-label-field required" for="ss-suggested">{{ 'iclass.generic.label.suggested-quantity' | translate }}</label>
+      <p-inputNumber
+        inputId="ss-suggested"
+        styleClass="w-full"
+        inputStyleClass="ss-new__input w-full"
+        locale="pt-BR"
+        [maxFractionDigits]="0"
+        [class.ng-invalid]="!!errors.suggestedQuantity"
+        [class.ng-dirty]="!!errors.suggestedQuantity"
+        [ngModel]="model.suggestedQuantity"
+        (ngModelChange)="set('suggestedQuantity', $event)"
+      />
+      @if (errors.suggestedQuantity) {
+        <small class="p-error">{{ errors.suggestedQuantity | translate }}</small>
+      }
+    </div>
+    <div class="col-6 flex flex-column gap-1">
+      <label class="t-label-field required" for="ss-lower">{{ 'iclass.generic.label.lower-quantity' | translate }}</label>
+      <p-inputNumber
+        inputId="ss-lower"
+        styleClass="w-full"
+        inputStyleClass="ss-new__input w-full"
+        locale="pt-BR"
+        [maxFractionDigits]="0"
+        [class.ng-invalid]="!!errors.lowerQuantity"
+        [class.ng-dirty]="!!errors.lowerQuantity"
+        [ngModel]="model.lowerQuantity"
+        (ngModelChange)="set('lowerQuantity', $event)"
+      />
+      @if (errors.lowerQuantity) {
+        <small class="p-error">{{ errors.lowerQuantity | translate }}</small>
+      }
+    </div>
+    <div class="col-6 flex flex-column gap-1">
+      <label class="t-label-field required" for="ss-upper">{{ 'iclass.generic.label.upper-quantity' | translate }}</label>
+      <p-inputNumber
+        inputId="ss-upper"
+        styleClass="w-full"
+        inputStyleClass="ss-new__input w-full"
+        locale="pt-BR"
+        [maxFractionDigits]="0"
+        [class.ng-invalid]="!!errors.upperQuantity"
+        [class.ng-dirty]="!!errors.upperQuantity"
+        [ngModel]="model.upperQuantity"
+        (ngModelChange)="set('upperQuantity', $event)"
+      />
+      @if (errors.upperQuantity) {
+        <small class="p-error">{{ errors.upperQuantity | translate }}</small>
+      }
+    </div>
+
+    <div class="col-12 flex flex-column gap-1">
+      <span class="t-label-field flex align-items-center">
+        <span class="required">{{ 'iclass.generic.label.supply' | translate }}</span>
+        @if (model.supply) {
+          <span class="mx-2 ss-new__divider">|</span>
+          <button type="button" class="ss-new__link" (click)="set('supply', null)">{{ 'portal.generic.button.change' | translate }}</button>
+        }
+      </span>
+
+      @if (model.supply; as supply) {
+        <app-supply-option-card [option]="supply" [selectable]="false" />
+      } @else {
+        <app-supply-picker (select)="set('supply', $event)" />
+      }
+    </div>
+  </div>
+</section>

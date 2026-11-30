@@ -1,0 +1,8 @@
+:host {
+  display: block;
+}
+
+/* Código longo quebra linha no título, como no print */
+.so-type-summary__title {
+  overflow-wrap: anywhere;
+}

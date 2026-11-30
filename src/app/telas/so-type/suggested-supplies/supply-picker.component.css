@@ -1,0 +1,16 @@
+/* Quadro azul-claro, o mesmo dos painéis Vincular e Copiar (.selection-panel). O produto não tem equivalente. */
+.picker {
+  padding: 0.75rem;
+  border: 1px solid #89B4FA;
+  border-radius: 10px;
+  background: #F5F9FF;
+}
+
+/* Abas Material / Equipamento / Tipo de Equipamento no tamanho dos botões btn--md */
+:host ::ng-deep .p-selectbutton .p-button {
+  height: 32px;
+  padding: 0 12px;
+  font-family: 'Geist', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+}

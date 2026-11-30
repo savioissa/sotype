@@ -1,0 +1,115 @@
+<div class="suggested-supplies">
+  <app-supply-section [heading]="'iclass.generic.label.suggested-supplies' | translate" [count]="linked().length">
+    <ng-container section-actions>
+      <button
+        pButton
+        type="button"
+        icon="pi pi-chevron-down"
+        iconPos="right"
+        class="btn--md btn--primary"
+        [label]="'portal.generic.button.add' | translate"
+        [disabled]="mode() !== 'list'"
+        (click)="addMenu.toggle($event)"
+      ></button>
+      <span class="flex" [class.filter-toggle-active]="filtersOpen()">
+        <button
+          pButton
+          type="button"
+          icon="pi pi-filter"
+          class="btn--md btn--secondary header-btn"
+          [attr.aria-expanded]="filtersOpen()"
+          (click)="filtersOpen.set(!filtersOpen())"
+        ></button>
+      </span>
+      <button
+        pButton
+        type="button"
+        icon="pi pi-refresh"
+        class="btn--md btn--secondary header-btn"
+        (click)="refresh()"
+      ></button>
+    </ng-container>
+
+    @switch (mode()) {
+      @case ('new') {
+        <app-suggested-supply-new (save)="create($event)" (cancel)="cancelNew($event)" />
+      }
+      @case ('link') {
+        <app-suggested-supply-link-panel [candidates]="candidates()" (link)="link($event)" (cancel)="closePanel()" />
+      }
+      @case ('copy') {
+        <app-suggested-supply-copy-panel
+          [sources]="copySources()"
+          [linkedIds]="currentLinkedIds()"
+          (copy)="copy($event)"
+          (cancel)="closePanel()"
+        />
+      }
+    }
+
+    @if (filtersOpen()) {
+      <app-suggested-supply-filter parte="painel" [filtro]="draftFilters()" (filtroChange)="draftFilters.set($event)" />
+    }
+    <app-suggested-supply-filter parte="chips" [filtro]="draftFilters()" (filtroChange)="draftFilters.set($event)" />
+
+    @if (loading()) {
+      @for (placeholder of [1, 2]; track placeholder) {
+        <p-skeleton height="3.5rem" borderRadius="6px" />
+      }
+    } @else {
+      @for (item of pageItems(); track item.id) {
+        <app-suggested-supply-card [suggestedSupply]="item" (unlink)="confirmUnlink($event)" />
+      } @empty {
+        @if (linked().length > 0) {
+          <div class="req-empty">
+            <i class="pi pi-search" aria-hidden="true"></i>
+            <span>{{ 'portal.generic.results-not-found' | translate }}</span>
+          </div>
+        } @else if (mode() === 'list') {
+          <div class="req-empty">
+            <i class="pi pi-folder-open"></i>
+            <span>{{ 'iclass.generic.label.no-suggested-supplies' | translate }}</span>
+          </div>
+        }
+      }
+    }
+
+    @if (!loading() && filtered().length > rows) {
+      <div class="reduce-paginator-size">
+        <p-paginator
+          [first]="pageFirst()"
+          [rows]="rows"
+          [totalRecords]="filtered().length"
+          [pageLinkSize]="5"
+          styleClass="bg-transparent"
+          [showFirstLastIcon]="true"
+          (onPageChange)="onPageChange($event)"
+        />
+      </div>
+    }
+  </app-supply-section>
+
+  <app-so-type-suggested-supply-sets [soTypeId]="soTypeId" />
+</div>
+
+<p-overlayPanel #addMenu styleClass="suggested-supplies-menu">
+  <ul class="suggested-supplies-menu__list">
+    <li>
+      <button type="button" class="suggested-supplies-menu__item" (click)="open('new'); addMenu.hide()">
+        <i class="pi pi-plus"></i>{{ 'iclass.generic.label.new-suggested-supply' | translate }}
+      </button>
+    </li>
+    <li>
+      <button type="button" class="suggested-supplies-menu__item" (click)="open('link'); addMenu.hide()">
+        <i class="pi pi-link"></i>{{ 'iclass.generic.label.link-suggested-supply' | translate }}
+      </button>
+    </li>
+    <li>
+      <button type="button" class="suggested-supplies-menu__item" (click)="open('copy'); addMenu.hide()">
+        <i class="pi pi-copy"></i>{{ 'iclass.generic.label.copy-from-so-type' | translate }}
+      </button>
+    </li>
+  </ul>
+</p-overlayPanel>
+
+<p-confirmDialog [style]="{ width: '420px' }" />

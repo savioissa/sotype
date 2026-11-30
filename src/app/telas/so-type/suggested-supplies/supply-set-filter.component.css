@@ -1,0 +1,28 @@
+:host {
+  display: block;
+}
+
+/* Sem chips (o host fica só com os comentários do @if): sai do layout para não somar o gap */
+:host:empty {
+  display: none;
+}
+
+/* Status: o produto só deixa o p-dropdown compacto (filter-panel__operator); o p-multiSelect segue a mesma medida */
+:host ::ng-deep .filter-panel__operator .p-multiselect {
+  height: 32px;
+  align-items: center;
+  border: 1px solid #D9DCE1;
+  border-radius: 4px;
+}
+
+:host ::ng-deep .filter-panel__operator .p-multiselect .p-multiselect-label {
+  padding: 0 8px;
+  font-size: 13px;
+  color: #1F2937;
+}
+
+:host ::ng-deep .filter-panel__operator .p-multiselect:not(.p-disabled):hover,
+:host ::ng-deep .filter-panel__operator .p-multiselect.p-focus {
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px #EFF6FF;
+}

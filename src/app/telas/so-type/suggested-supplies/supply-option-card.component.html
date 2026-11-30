@@ -1,0 +1,62 @@
+<article class="option-card reg-card">
+  <dl class="option-card__fields">
+    @switch (option.kind) {
+      @case ('material') {
+        <div>
+          <dt class="card-label">{{ 'portal.generic.label.code' | translate }}</dt>
+          <dd class="card-input">{{ option.code || '--' }}</dd>
+        </div>
+        <div>
+          <dt class="card-label">{{ 'iclass.generic.label.description' | translate }}</dt>
+          <dd class="card-input">{{ option.description }}</dd>
+        </div>
+        <div>
+          <dt class="card-label">{{ 'portal.generic.label.unit' | translate }}</dt>
+          <dd class="card-input">{{ option.unit || '--' }}</dd>
+        </div>
+        <div>
+          <dt class="card-label">{{ 'portal.generic.label.category' | translate }}</dt>
+          <dd class="card-input">{{ option.category || '--' }}</dd>
+        </div>
+      }
+      @case ('equipment') {
+        <div>
+          <dt class="card-label">{{ 'portal.generic.label.code' | translate }}</dt>
+          <dd class="card-input">{{ option.code || '--' }}</dd>
+        </div>
+        <div>
+          <dt class="card-label">{{ 'iclass.generic.label.description' | translate }}</dt>
+          <dd class="card-input">{{ option.description }}</dd>
+        </div>
+        <div>
+          <dt class="card-label">{{ 'iclass.generic.label.model-type-description' | translate }}</dt>
+          <dd class="card-input">{{ option.equipmentTypeName || '--' }}</dd>
+        </div>
+      }
+      @default {
+        <div>
+          <dt class="card-label">{{ 'iclass.generic.label.description' | translate }}</dt>
+          <dd class="card-input">{{ option.description }}</dd>
+        </div>
+      }
+    }
+  </dl>
+
+  <div class="option-card__actions">
+    @if (selectable) {
+      <button
+        pButton
+        type="button"
+        class="btn--md btn--primary"
+        [label]="'iclass.generic.label.select-supply' | translate"
+        (click)="select.emit(option)"
+      ></button>
+    }
+    <button
+      type="button"
+      class="option-card__open"
+    >
+      <i class="pi pi-window-maximize"></i>
+    </button>
+  </div>
+</article>

@@ -1,0 +1,57 @@
+@if (parte === 'painel') {
+  <div class="div-filter flex flex-column gap-1">
+    <span class="filter-panel__label" [id]="uid + '-rotulo'">{{ 'portal.generic.label.sort-by' | translate }}</span>
+    <div class="grid" role="group">
+      <div class="col-6">
+        <p-dropdown
+          class="filter-panel__operator"
+          [options]="campos"
+          optionValue="valor"
+          [ngModel]="ordenacao?.campo ?? null"
+          (ngModelChange)="mudarCampo($event)"
+          [showClear]="true"
+          [placeholder]="'portal.generic.label.select' | translate"
+          appendTo="body"
+          panelStyleClass="filter-panel__operator-panel"
+        >
+          <ng-template pTemplate="selectedItem" let-campo>{{ tagEntidade | translate }} – {{ campo.tag | translate }}</ng-template>
+          <ng-template pTemplate="item" let-campo>{{ tagEntidade | translate }} – {{ campo.tag | translate }}</ng-template>
+        </p-dropdown>
+      </div>
+      <div class="col-6">
+        <p-dropdown
+          class="filter-panel__operator"
+          [options]="direcoes"
+          [ngModel]="ordenacao?.direcao ?? 'asc'"
+          (ngModelChange)="mudarDirecao($event)"
+          [disabled]="!ordenacao"
+          appendTo="body"
+          panelStyleClass="filter-panel__operator-panel"
+        >
+          <ng-template pTemplate="selectedItem" let-direcao>{{ tagDirecao[direcao] | translate }}</ng-template>
+          <ng-template pTemplate="item" let-direcao>{{ tagDirecao[direcao] | translate }}</ng-template>
+        </p-dropdown>
+      </div>
+    </div>
+  </div>
+} @else if (ordenacao) {
+  <div class="flex align-items-center justify-content-between gap-3">
+    <div class="flex align-items-center flex-wrap gap-2 min-w-0">
+      <span class="filter-label">{{ 'iclass.generic.label.applied-sorters' | translate }}</span>
+      <p-chip
+        class="chips-container"
+        [label]="(tagCampo(ordenacao.campo) | translate) + ': ' + (tagDirecao[ordenacao.direcao] | translate)"
+        [removable]="true"
+        removeIcon="pi pi-times-circle"
+        (onRemove)="remover()"
+      />
+    </div>
+    <button
+      pButton
+      type="button"
+      class="customer-portal-button-negative flex-shrink-0"
+      [label]="'portal.generic.label.clear-sorting' | translate"
+      (click)="remover()"
+    ></button>
+  </div>
+}

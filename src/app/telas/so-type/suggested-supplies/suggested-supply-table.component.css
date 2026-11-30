@@ -1,0 +1,25 @@
+:host {
+  display: block;
+}
+
+.supply-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #E5E7EB;
+  font-family: 'Geist', sans-serif;
+  font-size: 12px;
+  color: #212121;
+}
+
+.supply-table th {
+  padding: 6px 8px;
+  background: #F1F2F4;
+  font-weight: 400;
+  color: #6A7282;
+  text-align: left;
+}
+
+.supply-table td {
+  padding: 6px 8px;
+  border-top: 1px solid #E5E7EB;
+}

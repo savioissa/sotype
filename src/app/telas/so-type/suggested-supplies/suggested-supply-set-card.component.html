@@ -1,0 +1,53 @@
+<article class="reg-card px-3 py-2">
+  <div class="flex align-items-center gap-3">
+    @if (selectable) {
+      <p-checkbox [binary]="true" [ngModel]="selected" (ngModelChange)="selectedChange.emit($event)" />
+    }
+
+    <button
+      pButton
+      type="button"
+      class="btn--md btn--text set-card__toggle"
+      [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"
+      [attr.aria-expanded]="expanded"
+      (click)="toggle()"
+    ></button>
+
+    <div class="flex-1 min-w-0 flex flex-column gap-1">
+      <span class="card-label">{{ 'portal.generic.label.code' | translate }}</span>
+      <span class="card-input white-space-nowrap overflow-hidden text-overflow-ellipsis">{{ supplySet.code }}</span>
+    </div>
+
+    <div class="flex flex-column gap-1 w-6rem flex-shrink-0">
+      <span class="card-label">{{ 'portal.generic.label.status' | translate }}</span>
+      <span class="set-card__status-badge" [class.set-card__status-badge--inactive]="supplySet.status === 'inactive'">
+        {{ statusLabels[supplySet.status] | translate }}
+      </span>
+    </div>
+
+    <div class="flex flex-column gap-1 align-items-end text-right">
+      <span class="card-label">{{ 'iclass.generic.label.supplies-quantity' | translate }}</span>
+      <strong class="card-input font-semibold">{{ supplySet.suggestedSupplies.length }}</strong>
+    </div>
+
+    <div class="flex align-items-center gap-1">
+      @if (!selectable) {
+        <button pButton type="button" class="btn--md btn--text set-card__action--danger" (click)="unlink.emit(supplySet)">
+          <!-- ícone "link quebrado" (Material Icons link_off, Apache 2.0): o PrimeIcons 7 não tem -->
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M17 7h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1 0 1.43-.98 2.63-2.31 2.98l1.46 1.46C20.88 15.61 22 13.95 22 12c0-2.76-2.24-5-5-5zm-1 4h-2.19l2 2H16zM2 4.27l3.11 3.11C3.29 8.12 2 9.91 2 12c0 2.76 2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1 0-1.59 1.21-2.9 2.76-3.07L8.73 11H8v2h2.73L13 15.27V17h1.73l4.01 4L20 19.74 3.27 3 2 4.27z"
+            />
+          </svg>
+        </button>
+      }
+      <!-- Sem rota: a página do conjunto ainda não existe (abrirá em nova aba) -->
+      <app-icl-generic-navigation-handler [nomeRegistro]="supplySet.code" />
+    </div>
+  </div>
+
+  @if (expanded) {
+    <app-suggested-supply-table class="block mt-2" [suggestedSupplies]="supplySet.suggestedSupplies" />
+  }
+</article>

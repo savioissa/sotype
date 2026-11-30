@@ -1,0 +1,36 @@
+:host {
+  display: block;
+}
+
+/* Seta escura: o botão de texto herda a cor branca do p-button */
+.set-card__toggle {
+  color: #1F2937;
+}
+
+/* Ícone da seta menor que o padrão do botão */
+:host ::ng-deep .set-card__toggle .p-button-icon {
+  font-size: 12px;
+}
+
+/* Ícone vermelho no botão de texto (btn--danger do produto é botão preenchido) */
+.set-card__action--danger {
+  color: #DC2626;
+}
+
+/* Etiqueta de status discreta: fundo claro e texto colorido, sem parecer botão */
+.set-card__status-badge {
+  align-self: flex-start;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #F0FDF4;
+  color: #15803D;
+  font-family: 'Geist', sans-serif;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.set-card__status-badge--inactive {
+  background: #F3F4F6;
+  color: #6B7280;
+}

@@ -1,0 +1,70 @@
+<div class="picker">
+  <div class="flex align-items-center justify-content-between gap-3 mb-3">
+    <p-selectButton
+      [options]="kindOptions"
+      optionValue="value"
+      [allowEmpty]="false"
+      [ngModel]="kind()"
+      (ngModelChange)="changeKind($event)"
+    >
+      <ng-template pTemplate="item" let-option>{{ option.label | translate }}</ng-template>
+    </p-selectButton>
+
+    <div class="flex gap-2">
+      <span class="flex" [class.filter-toggle-active]="filtersOpen()">
+        <button
+          pButton
+          type="button"
+          icon="pi pi-filter"
+          class="btn--md btn--secondary header-btn"
+          [attr.aria-expanded]="filtersOpen()"
+          (click)="filtersOpen.set(!filtersOpen())"
+        ></button>
+      </span>
+      <button
+        pButton
+        type="button"
+        icon="pi pi-refresh"
+        class="btn--md btn--secondary header-btn"
+        [disabled]="loading()"
+        (click)="refresh()"
+      ></button>
+    </div>
+  </div>
+
+  <div class="flex flex-column gap-2 mb-2">
+    @if (filtersOpen()) {
+      <app-supply-option-filter parte="painel" [fields]="fields()" [filtro]="draftFilters()" (filtroChange)="setDraftFilters($event)" />
+    }
+    <app-supply-option-filter parte="chips" [fields]="fields()" [filtro]="draftFilters()" (filtroChange)="setDraftFilters($event)" />
+  </div>
+
+  <div class="flex flex-column gap-2">
+    @if (loading()) {
+      @for (placeholder of [1, 2, 3]; track placeholder) {
+        <p-skeleton height="3.75rem" borderRadius="10px" />
+      }
+    } @else {
+      @for (option of pageItems(); track option.kind + option.id) {
+        <app-supply-option-card [option]="option" (select)="select.emit($event)" />
+      } @empty {
+        <div class="req-empty">
+          <i class="pi pi-search" aria-hidden="true"></i>
+          <span>{{ 'portal.generic.results-not-found' | translate }}</span>
+        </div>
+      }
+    }
+  </div>
+
+  @if (!loading() && options().length > rows) {
+    <div class="reduce-paginator-size mt-2">
+      <p-paginator
+        styleClass="bg-transparent"
+        [first]="first()"
+        [rows]="rows"
+        [totalRecords]="options().length"
+        (onPageChange)="onPageChange($event)"
+      />
+    </div>
+  }
+</div>

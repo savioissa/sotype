@@ -1,0 +1,152 @@
+<section class="selection-panel">
+  <header class="selection-panel__header">
+    <h3>{{ 'iclass.generic.label.select-so-types-to-copy' | translate }}</h3>
+    <div class="selection-panel__actions">
+      <button pButton type="button" class="btn--md btn--secondary header-btn" [label]="'portal.generic.button.cancel' | translate" (click)="cancel.emit()"></button>
+      <button
+        pButton
+        type="button"
+        class="btn--md btn--primary"
+        [label]="'iclass.generic.label.copy-count' | translate: { '0': selectedSupplies().size }"
+        [disabled]="selectedSupplies().size === 0"
+        (click)="confirm()"
+      ></button>
+    </div>
+  </header>
+
+  <!-- Filtros e Atualizar numa linha própria, abaixo de Cancelar e Copiar -->
+  <div class="flex justify-content-end gap-2 mb-2">
+    <span class="flex" [class.filter-toggle-active]="filtersOpen()">
+      <button
+        pButton
+        type="button"
+        icon="pi pi-filter"
+        class="btn--md btn--secondary header-btn"
+        [attr.aria-expanded]="filtersOpen()"
+        (click)="filtersOpen.set(!filtersOpen())"
+      ></button>
+    </span>
+    <button pButton type="button" icon="pi pi-refresh" class="btn--md btn--secondary header-btn" (click)="refresh()"></button>
+  </div>
+
+  <div class="flex flex-column gap-2 mb-2">
+    @if (filtersOpen()) {
+      <app-so-type-source-filter parte="painel" [filtro]="draftFilters()" (filtroChange)="draftFilters.set($event)" />
+    }
+    <app-so-type-source-filter parte="chips" [filtro]="draftFilters()" (filtroChange)="draftFilters.set($event)" />
+  </div>
+
+  <div class="selection-panel__items">
+    @if (loading()) {
+      @for (placeholder of [1, 2, 3]; track placeholder) {
+        <p-skeleton height="3.5rem" borderRadius="6px" />
+      }
+    } @else {
+      @for (source of pageItems(); track source.id) {
+        <article class="copy-source reg-card">
+          <div class="copy-source__row">
+            <p-checkbox
+              [binary]="true"
+              [ngModel]="selectedSources().has(source.id)"
+              (ngModelChange)="toggleSource(source, $event)"
+            />
+            <dl class="copy-source__fields">
+              <div>
+                <dt class="card-label">{{ 'portal.generic.label.code' | translate }}</dt>
+                <dd class="card-input">{{ source.code }}</dd>
+              </div>
+              <div>
+                <dt class="card-label">{{ 'portal.generic.label.summary' | translate }}</dt>
+                <dd class="card-input">{{ source.summary || '--' }}</dd>
+              </div>
+            </dl>
+            @if (selectedSources().has(source.id) && source.suggestedSupplies.length > 0) {
+              <span class="card-input copy-source__counter">
+                {{ 'iclass.generic.label.selected-of-total' | translate: { '0': selectedCount(source), '1': available(source).length } }}
+              </span>
+            }
+          </div>
+
+          @if (selectedSources().has(source.id)) {
+            @if (source.suggestedSupplies.length > 0) {
+              <table class="copy-table">
+                <thead>
+                  <tr>
+                    <th class="copy-table__check">
+                      <p-checkbox
+                        [binary]="true"
+                        [disabled]="available(source).length === 0"
+                        [ngModel]="allSelected(source)"
+                        (ngModelChange)="toggleAll(source, $event)"
+                      />
+                    </th>
+                    <th>{{ 'iclass.generic.label.suggested-supply' | translate }}</th>
+                    <th>{{ 'portal.generic.label.type' | translate }}</th>
+                    <th>{{ 'portal.generic.label.code' | translate }}</th>
+                    <th>{{ 'iclass.generic.label.supply-description' | translate }}</th>
+                    <th class="copy-table__number">{{ 'iclass.generic.label.lower-quantity-short' | translate }}</th>
+                    <th class="copy-table__number">{{ 'iclass.generic.label.upper-quantity-short' | translate }}</th>
+                    <th class="copy-table__number">{{ 'iclass.generic.label.suggested-quantity-short' | translate }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (item of tablePage(source); track item.id) {
+                    <tr [class.copy-table__row--linked]="isLinked(item.id)">
+                      <td class="copy-table__check">
+                        <p-checkbox
+                          [binary]="true"
+                          [disabled]="isLinked(item.id)"
+                          [ngModel]="!isLinked(item.id) && selectedSupplies().has(item.id)"
+                          (ngModelChange)="toggleSupply(item.id, $event)"
+                        />
+                      </td>
+                      <td>
+                        {{ item.code }} <i class="pi pi-window-maximize copy-table__icon" aria-hidden="true"></i>
+                        @if (isLinked(item.id)) {
+                          <p-tag severity="info" [value]="'iclass.generic.label.already-linked' | translate" />
+                        }
+                      </td>
+                      <td>{{ kindLabels[item.supply.kind] | translate }}</td>
+                      <td>{{ item.supply.code || '--' }}</td>
+                      <td>{{ description(item) }}</td>
+                      <td class="copy-table__number">{{ quantity(item.lowerQuantity) }}</td>
+                      <td class="copy-table__number">{{ quantity(item.upperQuantity) }}</td>
+                      <td class="copy-table__number"><strong>{{ quantity(item.suggestedQuantity) }}</strong></td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+              @if (source.suggestedSupplies.length > tableRows) {
+                <p-paginator
+                  styleClass="copy-table__paginator"
+                  [first]="tableFirstOf(source.id)"
+                  [rows]="tableRows"
+                  [totalRecords]="source.suggestedSupplies.length"
+                  [pageLinkSize]="5"
+                  (onPageChange)="onTablePageChange(source.id, $event)"
+                />
+              }
+            } @else {
+              <p class="copy-source__empty">{{ 'iclass.generic.label.so-type-without-suggested-supplies' | translate }}</p>
+            }
+          }
+        </article>
+      } @empty {
+        <div class="req-empty">
+          <i class="pi pi-search" aria-hidden="true"></i>
+          <span>{{ 'portal.generic.results-not-found' | translate }}</span>
+        </div>
+      }
+    }
+  </div>
+
+  @if (!loading() && filtered().length > rows) {
+    <p-paginator
+      styleClass="selection-panel__paginator"
+      [first]="first()"
+      [rows]="rows"
+      [totalRecords]="filtered().length"
+      (onPageChange)="onPageChange($event)"
+    />
+  }
+</section>

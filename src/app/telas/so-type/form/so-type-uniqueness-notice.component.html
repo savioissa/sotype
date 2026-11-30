@@ -1,0 +1,49 @@
+<div class="so-type-notice" [class]="'so-type-notice so-type-notice--' + state" role="status" aria-live="polite">
+  @switch (state) {
+    @case ('error') {
+      <i class="pi pi-times-circle"></i>
+      <span>
+        {{
+          'iclass.generic.label.so-type-unique-error'
+            | translate
+              : {
+                  '0': 'iclass.generic.label.so-type-type' | translate,
+                  '1': 'iclass.generic.label.so-type-description' | translate,
+                  '2': 'iclass.generic.label.so-type-technology' | translate,
+                  '3': 'iclass.generic.label.so-type-detail' | translate
+                }
+        }}
+      </span>
+    }
+    @case ('success') {
+      <i class="pi pi-check-circle"></i>
+      <span>
+        {{
+          'iclass.generic.label.so-type-unique-success'
+            | translate
+              : {
+                  '0': 'iclass.generic.label.so-type-type' | translate,
+                  '1': 'iclass.generic.label.so-type-description' | translate,
+                  '2': 'iclass.generic.label.so-type-technology' | translate,
+                  '3': 'iclass.generic.label.so-type-detail' | translate
+                }
+        }}
+      </span>
+    }
+    @default {
+      <i class="pi pi-info-circle"></i>
+      <span>
+        {{
+          'iclass.generic.label.so-type-unique-info'
+            | translate
+              : {
+                  '0': 'iclass.generic.label.so-type-type' | translate,
+                  '1': 'iclass.generic.label.so-type-description' | translate,
+                  '2': 'iclass.generic.label.so-type-technology' | translate,
+                  '3': 'iclass.generic.label.so-type-detail' | translate
+                }
+        }}
+      </span>
+    }
+  }
+</div>

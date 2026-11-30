@@ -1,0 +1,18 @@
+<section class="supply-section">
+  <header class="supply-section__header" [class.supply-section__header--open]="expanded">
+    <button type="button" class="supply-section__toggle" [attr.aria-expanded]="expanded" (click)="toggle()">
+      <i class="pi" [class.pi-chevron-down]="expanded" [class.pi-chevron-right]="!expanded"></i>
+      <span class="supply-section__title">{{ heading }}</span>
+      <span class="supply-section__count">({{ count }})</span>
+    </button>
+    <div class="supply-section__actions">
+      <ng-content select="[section-actions]" />
+    </div>
+  </header>
+
+  @if (expanded) {
+    <div class="supply-section__body">
+      <ng-content />
+    </div>
+  }
+</section>

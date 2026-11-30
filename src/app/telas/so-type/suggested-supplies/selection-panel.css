@@ -1,0 +1,47 @@
+/* Estilo comum dos painéis "Vincular" e "Copiar de outro Tipo OS". */
+.selection-panel {
+  padding: 0.75rem 1rem 1rem;
+  border: 1px solid #89B4FA;
+  border-radius: 10px;
+  background: #F5F9FF;
+}
+
+.selection-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.selection-panel__header h3 {
+  margin: 0;
+  font-family: 'Geist', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1F2937;
+}
+
+.selection-panel__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.selection-panel__items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.selection-panel__empty {
+  margin: 0;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--text-color-secondary);
+}
+
+:host ::ng-deep .selection-panel__paginator {
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+  background: transparent;
+}

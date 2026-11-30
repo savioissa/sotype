@@ -1,0 +1,28 @@
+:host {
+  display: block;
+  min-height: 100%;
+  background: #FAFAFA;
+}
+
+.so-type-home__breadcrumb {
+  font-family: 'Geist', sans-serif;
+  font-size: 13px;
+}
+
+.so-type-home__breadcrumb a {
+  color: #6B7280;
+  text-decoration: none;
+}
+
+.so-type-home__breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.so-type-home__breadcrumb .pi {
+  font-size: 11px;
+  color: #6B7280;
+}
+
+.so-type-home__breadcrumb-current {
+  color: #3B82F6;
+}

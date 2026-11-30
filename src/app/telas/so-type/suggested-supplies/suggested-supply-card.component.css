@@ -1,0 +1,16 @@
+/* Grade do card: insumo (mais largo), código, quantidades e ações. O produto não tem equivalente. */
+.ss-card {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 0.8fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ss-card--selectable {
+  grid-template-columns: auto minmax(0, 2.2fr) minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 0.8fr) auto;
+}
+
+/* Ícone vermelho no botão de texto (btn--danger do produto é botão preenchido) */
+.ss-card__action--danger {
+  color: #DC2626;
+}

@@ -1,0 +1,26 @@
+<table class="supply-table">
+  <thead>
+    <tr>
+      <th>{{ 'iclass.generic.label.suggested-supply' | translate }}</th>
+      <th>{{ 'portal.generic.label.type' | translate }}</th>
+      <th>{{ 'portal.generic.label.code' | translate }}</th>
+      <th>{{ 'iclass.generic.label.supply-description' | translate }}</th>
+      <th class="text-right">{{ 'iclass.generic.label.lower-quantity-short' | translate }}</th>
+      <th class="text-right">{{ 'iclass.generic.label.upper-quantity-short' | translate }}</th>
+      <th class="text-right">{{ 'iclass.generic.label.suggested-quantity-short' | translate }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (item of suggestedSupplies; track item.id) {
+      <tr>
+        <td>{{ item.code }} <i class="pi pi-window-maximize text-xs ml-1" aria-hidden="true"></i></td>
+        <td>{{ kindLabels[item.supply.kind] | translate }}</td>
+        <td>{{ item.supply.code || '--' }}</td>
+        <td>{{ description(item) }}</td>
+        <td class="text-right">{{ quantity(item.lowerQuantity) }}</td>
+        <td class="text-right">{{ quantity(item.upperQuantity) }}</td>
+        <td class="text-right"><strong>{{ quantity(item.suggestedQuantity) }}</strong></td>
+      </tr>
+    }
+  </tbody>
+</table>
