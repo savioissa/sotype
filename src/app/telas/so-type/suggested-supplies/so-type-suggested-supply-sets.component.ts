@@ -109,11 +109,14 @@ export class SoTypeSuggestedSupplySetsComponent {
     return this.supplies.setViews().filter((view) => !linked.has(view.id));
   });
 
-  /** Para "Copiar": os outros Tipos OS, com os conjuntos de cada um. */
+  /** Se não há nenhum conjunto cadastrado, o "Vincular" mostra "Nenhum conjunto de insumos cadastrado". */
+  readonly hasRegisteredSets = computed(() => this.supplies.setViews().length > 0);
+
+  /** Para "Copiar": os outros Tipos OS que têm conjuntos vinculados, com os conjuntos de cada um. */
   readonly copySources = computed<SoTypeSetCopySource[]>(() =>
     this.soTypes
       .raw()
-      .filter((item) => item.id !== this.id())
+      .filter((item) => item.id !== this.id() && item.suggestedSupplySetIds.length > 0)
       .map((item) => {
         const view = this.soTypes.findView(item.id)!;
         return {

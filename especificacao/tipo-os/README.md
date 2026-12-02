@@ -252,8 +252,8 @@ afetam a outra.
   - Seção de conjuntos: entrega a cada `app-suggested-supply-set-card` um conjunto, que entrega os
     insumos sugeridos dele a `app-suggested-supply-table`; ao `app-suggested-supply-set-new`,
     todos os insumos sugeridos cadastrados; ao `app-suggested-supply-set-link-panel`, os conjuntos
-    ainda não vinculados; ao `app-suggested-supply-set-copy-panel`, os outros Tipos OS com os
-    conjuntos deles, e os já vinculados.
+    ainda não vinculados; ao `app-suggested-supply-set-copy-panel`, os outros Tipos OS que têm
+    conjuntos vinculados, com os conjuntos deles, e os já vinculados.
   - `app-suggested-supply-new` entrega a `app-supply-picker` nada; o picker busca os insumos de
     cada aba e entrega a `app-supply-option-filter` os campos da aba e o filtro em edição dela.
 - **Filtros.** Em cada lugar com filtro (seções, painéis de vincular, painéis de copiar, novo

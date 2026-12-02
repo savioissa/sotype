@@ -117,7 +117,7 @@ export class SuggestedSupplySetCopyPanelComponent {
     setTimeout(() => this.loading.set(false), 400);
   }
 
-  // ---------- Tabela do Tipo OS marcado: 5 linhas por página, contador e marcar todos ----------
+  // ---------- Tabela do Tipo OS marcado: 5 linhas por página e contador (sem "marcar todos") ----------
 
   readonly tableRows = 5;
   private readonly tableFirst = signal<ReadonlyMap<number, number>>(new Map());
@@ -142,21 +142,6 @@ export class SuggestedSupplySetCopyPanelComponent {
 
   selectedCount(source: SoTypeSetCopySource): number {
     return this.available(source).filter((id) => this.selectedSets().has(id)).length;
-  }
-
-  allSelected(source: SoTypeSetCopySource): boolean {
-    const ids = this.available(source);
-    return ids.length > 0 && ids.every((id) => this.selectedSets().has(id));
-  }
-
-  /** Marca ou desmarca todos os disponíveis do Tipo OS, em todas as páginas da tabela. */
-  toggleAll(source: SoTypeSetCopySource, checked: boolean): void {
-    const ids = this.available(source);
-    this.selectedSets.update((current) => {
-      const next = new Set(current);
-      ids.forEach((id) => (checked ? next.add(id) : next.delete(id)));
-      return next;
-    });
   }
 }
 

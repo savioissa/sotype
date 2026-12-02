@@ -29,6 +29,9 @@ export class SuggestedSupplySetLinkPanelComponent {
     return this.candidatesSignal();
   }
 
+  /** Há algum conjunto cadastrado no sistema (vinculado ou não a este Tipo OS)? Sem nenhum, o vazio diz isso. */
+  @Input() hasRegisteredSets: boolean = true;
+
   @Output() link = new EventEmitter<number[]>();
   @Output() cancel = new EventEmitter<void>();
 

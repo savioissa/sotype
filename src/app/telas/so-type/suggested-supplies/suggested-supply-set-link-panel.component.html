@@ -55,6 +55,11 @@
         <i class="pi pi-search" aria-hidden="true"></i>
         <span>{{ 'portal.generic.results-not-found' | translate }}</span>
       </div>
+        } @else if (!hasRegisteredSets) {
+          <div class="req-empty">
+            <i class="pi pi-folder-open" aria-hidden="true"></i>
+            <span>{{ 'iclass.generic.label.no-supply-sets-registered' | translate }}</span>
+          </div>
         } @else {
           <div class="req-empty">
             <span>{{ 'iclass.generic.label.no-supply-sets-to-link' | translate }}</span>

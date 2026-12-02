@@ -34,7 +34,7 @@
       <app-suggested-supply-set-new [suggestedSupplies]="allSupplies()" (save)="create($event)" (cancel)="cancelNew($event)" />
     }
     @case ('link') {
-      <app-suggested-supply-set-link-panel [candidates]="candidates()" (link)="link($event)" (cancel)="closePanel()" />
+      <app-suggested-supply-set-link-panel [candidates]="candidates()" [hasRegisteredSets]="hasRegisteredSets()" (link)="link($event)" (cancel)="closePanel()" />
     }
     @case ('copy') {
       <app-suggested-supply-set-copy-panel

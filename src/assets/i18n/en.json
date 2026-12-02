@@ -35,6 +35,7 @@
   "iclass.generic.label.no-suggested-supplies": "No suggested supplies linked",
   "iclass.generic.label.no-suggested-supplies-to-link": "All suggested supplies are already linked to this SO Type.",
   "iclass.generic.label.no-supply-sets": "No suggested supply set linked",
+  "iclass.generic.label.no-supply-sets-registered": "No supply set registered",
   "iclass.generic.label.no-supply-sets-to-link": "All suggested supply sets are already linked to this SO Type.",
   "iclass.generic.label.select-all": "Select all",
   "iclass.generic.label.select-operator": "Operator",

@@ -35,6 +35,7 @@
   "iclass.generic.label.no-suggested-supplies": "Ningún insumo sugerido vinculado",
   "iclass.generic.label.no-suggested-supplies-to-link": "Todos los insumos sugeridos ya están vinculados a este Tipo OS.",
   "iclass.generic.label.no-supply-sets": "Ningún Conjunto de insumo sugerido vinculado",
+  "iclass.generic.label.no-supply-sets-registered": "Ningún conjunto de insumos registrado",
   "iclass.generic.label.no-supply-sets-to-link": "Todos los conjuntos de insumos sugeridos ya están vinculados a este Tipo OS.",
   "iclass.generic.label.select-all": "Seleccionar Todo",
   "iclass.generic.label.select-operator": "Operador",
